@@ -1,0 +1,11 @@
+---
+- name: create file play
+  hosts: all
+  vars_files: 
+    - create-file-vars.yml
+  tasks:
+    - name: create file
+      file:
+        path: "{{fileName}}"
+        state: touch
+...        

@@ -1,0 +1,31 @@
+---
+- name: apt module play
+  hosts: all
+  vars:
+    packageName: openjdk-21-jdk
+  tasks:
+    - name: install jdk21
+      apt:
+        name: "{{ packageName }}"
+        state: present
+        update_cache: yes
+      become: yes
+    - name: cleanup un-used packages
+      apt:
+        autoremove: yes
+      become: yes
+    - name: install utilities
+      apt:
+        name:
+          - net-tools 
+          - vim
+        update_cache: yes
+      become: yes 
+    - name: remove tree
+      apt:
+        name: tree
+        state: absent
+        update_cache: yes
+        purge: yes
+      become: yes
+...

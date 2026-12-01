@@ -1,0 +1,7 @@
+- name: no_gather facts play
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: no gather facts
+      debug:
+        msg: "no facts"

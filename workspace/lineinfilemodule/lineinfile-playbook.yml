@@ -1,0 +1,21 @@
+- name: lineinfile play
+  hosts: all
+  tasks:
+    - name: copy mysqld file
+      copy:
+        src: mysqld.conf
+        dest: /home/vagrant/mysqld.conf
+    - name: copy sshd file
+      copy:
+        src: sshd.conf
+        dest: /home/vagrant/sshd.conf
+    - name: replace bind-address
+      lineinfile:
+        path: /home/vagrant/mysqld.conf
+        regexp: '^MYSQL_BIND_ADDRESS=.*'    
+        line: 'MYSQL_BIND_ADDRESS=0.0.0.0'
+    - name: add password authentication
+      lineinfile:
+        path: /home/vagrant/sshd.conf
+        line: 'PasswordAuthentication yes'
+        insertafter: '^PermitEmptyPassword no'

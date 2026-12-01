@@ -1,0 +1,14 @@
+---
+- name: inventory vars
+  hosts: all
+  tasks:
+    - name: printDbHost
+      debug:
+        msg: "dbHost: {{dbHost}}"
+    - name: printDbUser
+      debug:
+        msg: "dbUser: {{dbUser}}"
+    - name: printDbPassword
+      debug:
+        msg: "dbPassword: {{dbPassword}}"    
+...

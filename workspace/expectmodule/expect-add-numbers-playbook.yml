@@ -1,0 +1,16 @@
+---
+- name: expect play
+  hosts: all
+  tasks:
+    - name: add numbers
+      expect:
+        command: ./addNumbers.sh
+        echo: true
+        responses:
+          "Enter A:": 10
+          "Enter B:": 20
+      register: sum   
+    - name: print sum
+      debug:
+        msg: "sum : {{sum}}"   
+...

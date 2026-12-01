@@ -1,0 +1,18 @@
+- name: command module play
+  hosts: all
+  tasks:
+    - name: create middleware directory
+      command: mkdir middleware
+      args:
+        creates: /home/vagrant/middleware
+    - name: download apache tomcat 11
+      command: wget -O /home/vagrant/middleware/apache-tomcat-11.0.27.tar.gz https://dlcdn.apache.org/tomcat/tomcat-11/v11.0.27/bin/apache-tomcat-11.0.27.tar.gz
+      args:
+        creates: /home/vagrant/middleware/apache-tomcat-11.0.27.tar.gz
+    - name: extract tomcat server
+      command: tar -xzvf apache-tomcat-11.0.27.tar.gz
+      args:
+        chdir: /home/vagrant/middleware/
+        creates: /home/vagrant/middleware/apache-tomcat-11.0.27
+    
+

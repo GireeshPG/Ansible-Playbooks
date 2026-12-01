@@ -1,0 +1,19 @@
+- name: db category play
+  hosts: dbServers
+  tasks:
+    - name: create a schema
+      ansible.mysql.mysql_db:
+        name: eshopdb
+        state: present
+        login_user: root
+        login_password: welcome1
+    - name: add eshop_admin user
+      ansible.mysql.mysql_user:
+        name: eshopadm
+        plugin_auth_string: welcome1
+        priv: "*.*:ALL"
+        host: "%"
+        plugin: caching_sha2_password
+        state: present        
+        login_user: root
+        login_password: welcome1        

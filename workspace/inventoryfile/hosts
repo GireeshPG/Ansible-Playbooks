@@ -1,0 +1,7 @@
+#INI file
+
+[dbServers]
+192.168.56.12
+
+[javaServers]
+192.168.56.13

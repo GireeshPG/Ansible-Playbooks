@@ -1,0 +1,13 @@
+- name: loop index
+  hosts: all
+  tasks:
+    - name: print loop index
+      debug:
+        msg: "Topper {{ index }} - Name {{ item }}"
+      loop:
+        - alex
+        - brain
+        - joe
+        - mathew
+      loop_control:
+        index_var: index

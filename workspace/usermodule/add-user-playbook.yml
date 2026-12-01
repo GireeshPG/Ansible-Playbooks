@@ -1,0 +1,17 @@
+- name: add a new linux user play
+  hosts: all
+  tasks:
+    - name: add bob user
+      user:
+        name: bob
+        password: welcome1
+        create_home: yes
+        shell: /bin/bash
+      become: yes
+    - name: promote bob as sudoer
+      lineinfile:
+        path: /etc/sudoers
+        line: 'bob ALL=(ALL) NOPASSWD:ALL'
+        insertafter: '^root.*'
+        validate: 'visudo -csf %s'
+      become: yes

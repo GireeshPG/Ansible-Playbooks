@@ -1,0 +1,16 @@
+- name: retry until play
+  hosts: dbServers
+  tasks:
+    #- name: start mysql
+    #  systemd:
+    #    name: mysql
+    #    state: started
+    #  become: yes
+    - name: wait until the service is active
+      shell: "systemctl is-active mysql"
+      register: svc_check
+      changed_when: false
+      until: svc_check.rc == 0
+      retries: 3
+      delay: 3
+    

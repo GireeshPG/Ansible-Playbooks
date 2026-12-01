@@ -1,0 +1,15 @@
+---
+- name: create directory play
+  hosts: all
+  tasks:
+    - name: create dir
+      file:
+        path: ansible_exp
+        state: directory
+    - name: symlink 
+      file:
+        src: /home/vagrant/SPRING_FRAMEWORK.pdf
+        dest: /home/vagrant/ansible_exp/FRAMEWORK.pdf
+        state: link
+  
+...

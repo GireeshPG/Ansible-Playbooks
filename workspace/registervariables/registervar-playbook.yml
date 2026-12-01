@@ -1,0 +1,12 @@
+- name: register variable play
+  hosts: all
+  tasks:
+    - name: os name
+      shell: "cat /etc/os-release  | grep PRETTY_NAME | cut -d '=' -f2"
+      args:
+        executable: /bin/bash
+
+      register: os_name
+    - name: print os name
+      debug:
+        msg: "{{ os_name.stdout }}"

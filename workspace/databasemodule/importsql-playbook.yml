@@ -1,0 +1,19 @@
+- name: import sql play
+  hosts: dbServers
+  tasks:
+    - name: copy sql onto remote db server
+      copy:
+        src: oyorooms.sql
+        dest: /tmp/oyorooms.sql
+        mode: '0644'
+    - name: execute sql file
+      ansible.mysql.mysql_db:
+        login_user: root
+        login_password: welcome1
+        name: oyo_rooms_db
+        state: import
+        target: /tmp/oyorooms.sql
+    - name: delete sql file
+      file:
+        path: /tmp/oyorooms.sql
+        state: absent

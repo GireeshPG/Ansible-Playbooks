@@ -1,0 +1,8 @@
+- name: generic package module
+  hosts: all
+  tasks:
+    - name: install git
+      package:
+        name: git
+        state: present
+        use: auto

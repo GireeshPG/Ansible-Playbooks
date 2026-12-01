@@ -1,0 +1,22 @@
+- name: create multiple linux users
+  hosts: all
+  tasks:
+    - name: create user
+      ansible.builtin.user:
+        name: "{{ item.username }}"
+        state: present
+        create_home: "{{ item.create_home }}"
+        shell: "{{ item.shell }}"
+        password: "{{ item.password }}"
+      become: yes
+      loop:
+        - {username: "bob", create_home: "yes", shell: "/bin/bash", password: "$6$I1OoQEnDzbxkuQpY$7mfExkOc6H/AtP/wpsmHNk5jbHNFykxucwOrK6rWibKgTMm.Ffq5guM1RUmGMBBF0gyhupv6cyVMuH9ZXTIBU."}
+        - {username: "matt", create_home: "yes", shell: "/bin/bash", password: "$6$I1OoQEnDzbxkuQpY$7mfExkOc6H/AtP/wpsmHNk5jbHNFykxucwOrK6rWibKgTMm.Ffq5guM1RUmGMBBF0gyhupv6cyVMuH9ZXTIBU."}
+    - name: delete user
+      ansible.builtin.user:
+        name: "{{ item }}"    
+        state: absent
+      become: yes
+      loop:
+        - bob
+        - matt

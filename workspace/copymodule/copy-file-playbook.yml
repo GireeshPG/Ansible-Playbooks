@@ -1,0 +1,12 @@
+---
+- name: copy file play
+  hosts: all
+  tasks:
+    - name: copy pdf
+      copy:
+        src: SPRING_FRAMEWORK.pdf
+        dest: /home/vagrant
+        owner: 'vagrant'
+        group: 'vagrant'
+        mode: 0544
+...

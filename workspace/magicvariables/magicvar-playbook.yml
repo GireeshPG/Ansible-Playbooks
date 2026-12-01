@@ -1,0 +1,6 @@
+- name: cpu count
+  hosts: all
+  tasks:
+    - name: print cpus
+      debug:
+        msg: "{{ ansible_facts['processor_vcpus'] }}"

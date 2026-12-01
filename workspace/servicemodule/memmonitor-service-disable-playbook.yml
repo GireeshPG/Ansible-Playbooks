@@ -1,0 +1,9 @@
+- name: disable memory monitoring service play
+  hosts: all
+  tasks:
+    - name: stop and disable memory monitoring service
+      systemd:
+        name: memmonitor
+        enabled: no
+        state: stopped
+      become: yes

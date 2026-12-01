@@ -1,0 +1,9 @@
+- name: changed when with tomcat
+  hosts: javaServers
+  tasks:
+    - name: start tomcat
+      shell: "~/apache-tomcat-11.0.29/bin/catalina.sh run 2>&1 &"
+      register: tomcatStatus
+      changed_when: "'Address already in use' not in tomcatStatus.stdout_lines[0]"
+    
+    

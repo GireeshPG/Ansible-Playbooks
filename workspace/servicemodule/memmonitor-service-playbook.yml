@@ -1,0 +1,35 @@
+- name: memory monitoring service play
+  hosts: all
+  tasks:
+    - name: copy memory monitoring shell program
+      copy:
+        src: memmonitor.sh
+        dest: /home/vagrant
+        mode: '0544'
+    - name: create memory monitoring service unit file
+      copy:
+        dest: /etc/systemd/system/memmonitor.service
+        content: |
+          [Unit]
+          Description=Memory monitoring service
+          After=network.target
+
+          [Service]
+          ExecStart=/home/vagrant/memmonitor.sh
+          Restart=always
+          Type=simple
+
+          [Install]
+          WantedBy=multi-user.target     
+        mode: '0644'
+      become: yes
+    - name: daemon reload
+      systemd:
+        daemon_reload: true
+      become: yes
+    - name: start and enable memory monitoring service
+      systemd:
+        name: memmonitor
+        enabled: yes
+        state: started
+      become: yes

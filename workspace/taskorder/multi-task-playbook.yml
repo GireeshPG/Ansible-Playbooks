@@ -1,0 +1,17 @@
+---
+- name: task order play
+  hosts: all
+  tasks:
+    - name: task1
+      debug:
+        msg: task1
+    - name: task2
+      debug:
+        msg: task2
+    - name: task3
+      debug:
+        msg: task3
+    - name: task4
+      debug:
+        msg: task4
+...
